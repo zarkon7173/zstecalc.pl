@@ -103,7 +103,7 @@ function aktualizujKomunikatEgzaminu() {
 
   if (wynikPonizejProgu) {
     komunikatEgzaminu.textContent =
-      "Wynik poniżej 30% w co najmniej jednym przedmiocie. To ostrzeżenie kalkulatora — próg 30% nie jest oficjalnym warunkiem rekrutacji.";
+      "Wynik poniżej 30% z dowolnego przedmiotu nie jest dopuszczony dla procesu rekrutacyjnego.";
     komunikatEgzaminu.hidden = false;
   } else {
     komunikatEgzaminu.textContent = "";
