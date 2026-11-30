@@ -1,0 +1,962 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap");
+
+:root {
+  color-scheme: light;
+  --kolor-niebieski: #253773;
+  --kolor-granatowy: #001247;
+  --kolor-zolty: #f39200;
+  --kolor-ciemnozolty: #e28100;
+  --kolor-tekstu: #20232b;
+  --kolor-tekstu-pomocniczego: #656b76;
+  --kolor-obramowania: #e1e4e9;
+  --kolor-tla-kart: #fff;
+  --kolor-tla-strony: #f5f5f5;
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 10px;
+  color: var(--kolor-tekstu);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--kolor-tla-strony);
+  font-size: 1.6rem;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+a {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 0.3rem solid var(--kolor-zolty);
+  outline-offset: 0.3rem;
+}
+
+.pasek-gorny {
+  min-height: 4.4rem;
+  color: var(--kolor-tla-kart);
+  background: var(--kolor-niebieski);
+}
+
+.zawartosc-paska-gornego,
+.zawartosc-baneru,
+.kontener-tresci {
+  max-width: 120rem;
+  margin: 0 auto;
+}
+
+.zawartosc-paska-gornego {
+  min-height: 4.4rem;
+  padding: 0 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.nazwa-szkoly {
+  display: flex;
+  align-items: center;
+  min-height: 4.4rem;
+}
+
+.kontakt-szkoly {
+  color: var(--kolor-tla-kart);
+}
+
+.kontakt-szkoly:hover {
+  text-decoration: underline;
+}
+
+.pasek-nawigacji,
+.stopka-witryny {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pasek-nawigacji {
+  min-height: 8.6rem;
+  padding: 1rem max(2.4rem, calc((100% - 120rem) / 2));
+  gap: 2rem;
+  background: var(--kolor-tla-kart);
+  box-shadow: 0 0.2rem 1rem rgba(0, 0, 0, 0.09);
+}
+
+.logo-szkoly {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-shrink: 0;
+}
+
+.logo-szkoly img {
+  display: block;
+  width: auto;
+  height: 6rem;
+  object-fit: contain;
+}
+
+.logo-szkoly .logo-jubileuszowe {
+  height: 6.4rem;
+}
+
+.nawigacja-glowna {
+  min-height: 4.6rem;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 0.8rem;
+}
+
+.nawigacja-glowna a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 1.5rem;
+  color: #555b66;
+  font-size: 1.4rem;
+  font-weight: 500;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.nawigacja-glowna a:hover,
+.nawigacja-glowna .nawigacja-aktywna {
+  color: var(--kolor-niebieski);
+}
+
+.nawigacja-glowna .nawigacja-aktywna::after {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 0;
+  left: 1.5rem;
+  height: 0.3rem;
+  background: var(--kolor-zolty);
+  content: "";
+}
+
+.baner-strony {
+  position: relative;
+  overflow: hidden;
+  color: var(--kolor-tla-kart);
+  background: var(--kolor-granatowy);
+}
+
+.baner-strony::after {
+  position: absolute;
+  top: -13rem;
+  right: 8%;
+  width: 38rem;
+  height: 38rem;
+  border: 5rem solid rgba(255, 255, 255, 0.045);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.zawartosc-baneru {
+  position: relative;
+  z-index: 1;
+  padding: 4.8rem 2.4rem 5.2rem;
+}
+
+.etykieta-nadtytulowa {
+  margin: 0 0 0.8rem;
+  color: var(--kolor-zolty);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.baner-strony h1 {
+  max-width: 78rem;
+  margin: 0;
+  font-size: clamp(3rem, 5vw, 4.8rem);
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+
+.zawartosc-baneru > p:last-child {
+  max-width: 68rem;
+  margin: 1.4rem 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.7rem;
+}
+
+.kontener-tresci {
+  padding: 4rem 2.4rem 6rem;
+}
+
+.wprowadzenie {
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.wprowadzenie h2 {
+  margin: 0;
+  font-size: 2.6rem;
+  line-height: 1.25;
+}
+
+.wprowadzenie-tekstu p {
+  margin: 0.6rem 0 0;
+  color: var(--kolor-tekstu-pomocniczego);
+}
+
+.limit-punktow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid #e8d4b8;
+  border-radius: 0.4rem;
+  color: #76501d;
+  background: #fffaf3;
+  font-size: 1.3rem;
+  white-space: nowrap;
+}
+
+.limit-punktow strong {
+  color: var(--kolor-granatowy);
+  font-size: 1.5rem;
+}
+
+.uklad-kalkulatora {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34rem;
+  align-items: start;
+  gap: 2.4rem;
+}
+
+#formularz-punktow {
+  min-width: 0;
+}
+
+.sekcja-formularza {
+  margin-bottom: 1.8rem;
+  padding: 2.4rem;
+  border: 1px solid var(--kolor-obramowania);
+  border-radius: 0.5rem;
+  background: var(--kolor-tla-kart);
+  box-shadow: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.025);
+}
+
+.naglowek-sekcji {
+  margin-bottom: 2rem;
+  display: grid;
+  grid-template-columns: 3.8rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1.2rem;
+}
+
+.naglowek-sekcji hgroup {
+  margin: 0;
+}
+
+.numer-sekcji {
+  width: 3.6rem;
+  height: 3.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--kolor-niebieski);
+  background: #eef0f7;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.naglowek-sekcji h3 {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.3;
+}
+
+.naglowek-sekcji p {
+  margin: 0.4rem 0 0;
+  color: var(--kolor-tekstu-pomocniczego);
+  font-size: 1.35rem;
+}
+
+.limit-sekcji {
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.3rem;
+  color: var(--kolor-niebieski);
+  background: #f1f3f8;
+  font-size: 1.2rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.siatka-pol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+
+.siatka-pol-trzy-kolumny {
+  margin-top: 1.6rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.siatka-pol[hidden] {
+  display: none;
+}
+
+.pole-formularza {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  color: #30343c;
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.pole-formularza small {
+  margin-left: 0.4rem;
+  color: var(--kolor-tekstu-pomocniczego);
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+.pole-szerokie {
+  grid-column: 1 / -1;
+}
+
+.pole-formularza input,
+.pole-formularza select {
+  width: 100%;
+  min-width: 0;
+  height: 4.4rem;
+  padding: 0 1.2rem;
+  border: 1px solid #cfd3db;
+  border-radius: 0.3rem;
+  color: var(--kolor-tekstu);
+  background-color: #fff;
+  font-size: 1.5rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.pole-formularza input::placeholder {
+  color: #969ba4;
+}
+
+.pole-formularza input:focus,
+.pole-formularza select:focus {
+  border-color: var(--kolor-niebieski);
+  outline: none;
+  box-shadow: 0 0 0 0.3rem rgba(37, 55, 115, 0.12);
+}
+
+.pole-formularza input[aria-invalid="true"] {
+  border-color: #c62828;
+}
+
+.pole-formularza input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 0.3rem rgba(198, 40, 40, 0.12);
+}
+
+.pole-formularza select:disabled {
+  color: #8f949b;
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.wskazowka-sekcji a,
+.tresc-pomocy a {
+  color: var(--kolor-niebieski);
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.pole-z-jednostka {
+  position: relative;
+  display: flex;
+}
+
+.pole-z-jednostka input {
+  padding-right: 5rem;
+  appearance: textfield;
+}
+
+.pole-z-jednostka > span {
+  position: absolute;
+  top: 50%;
+  right: 1.2rem;
+  transform: translateY(-50%);
+  color: var(--kolor-tekstu-pomocniczego);
+  font-size: 1.3rem;
+  font-weight: 400;
+  pointer-events: none;
+}
+
+.komunikat-egzaminu {
+  margin: 1.4rem 0 0;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid #e6a3a3;
+  border-radius: 0.3rem;
+  color: #a61b1b;
+  background: #fff1f1;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.wskazowka-sekcji {
+  margin: 1.4rem 0 0;
+  color: var(--kolor-tekstu-pomocniczego);
+  font-size: 1.25rem;
+}
+
+.lista-osiagniec {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.pomoc-przy-osiagnieciach {
+  margin-top: 1.2rem;
+  border: 1px solid var(--kolor-obramowania);
+  border-radius: 0.3rem;
+  background: #fafbfc;
+}
+
+.pomoc-przy-osiagnieciach summary {
+  padding: 1.1rem 1.3rem;
+  color: var(--kolor-niebieski);
+  cursor: pointer;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.tresc-pomocy {
+  padding: 0 1.4rem 1.4rem;
+  color: var(--kolor-tekstu-pomocniczego);
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+.tresc-pomocy ul {
+  margin: 0;
+  padding-left: 1.8rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.tresc-pomocy p {
+  margin: 1rem 0 0;
+}
+
+.wskazowka-sekcji a:hover,
+.tresc-pomocy a:hover {
+  color: var(--kolor-granatowy);
+}
+
+.wiersz-wyboru {
+  position: relative;
+  min-height: 4.6rem;
+  padding: 0 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  border: 1px solid var(--kolor-obramowania);
+  border-radius: 0.3rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.wiersz-wyboru:hover {
+  border-color: #b7bfd7;
+  background: #fafbfe;
+}
+
+.wiersz-wyboru input {
+  position: absolute;
+  width: 2rem;
+  height: 2rem;
+  opacity: 0;
+}
+
+.pole-wyboru {
+  width: 1.9rem;
+  height: 1.9rem;
+  flex: 0 0 1.9rem;
+  border: 1px solid #abb1bd;
+  border-radius: 0.3rem;
+  background: var(--kolor-tla-kart);
+}
+
+.wiersz-wyboru input:checked + .pole-wyboru {
+  border-color: var(--kolor-niebieski);
+  background: var(--kolor-niebieski);
+  box-shadow: inset 0 0 0 0.4rem var(--kolor-tla-kart);
+}
+
+.wiersz-wyboru input:focus-visible + .pole-wyboru {
+  outline: 0.3rem solid var(--kolor-zolty);
+  outline-offset: 0.3rem;
+}
+
+.opis-wiersza-wyboru {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.opis-wiersza-wyboru small {
+  color: var(--kolor-tekstu-pomocniczego);
+  font-size: 1.25rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.pole-konkursow {
+  padding-top: 0.6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13rem;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.przycisk-wyczysc {
+  min-height: 4.2rem;
+  padding: 0 1.8rem;
+  border: 1px solid #cdd1d8;
+  border-radius: 0.3rem;
+  color: #4b515c;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.35rem;
+  font-weight: 500;
+  transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.przycisk-wyczysc:hover {
+  border-color: var(--kolor-niebieski);
+  color: var(--kolor-niebieski);
+  background: #fff;
+}
+
+.karta-wyniku {
+  position: sticky;
+  top: 2rem;
+  overflow: hidden;
+  border: 1px solid #dfe2e9;
+  border-radius: 0.5rem;
+  background: var(--kolor-tla-kart);
+  box-shadow: 0 0.3rem 1.4rem rgba(0, 18, 71, 0.08);
+}
+
+.naglowek-karty-wyniku {
+  padding: 2.4rem;
+  color: var(--kolor-tla-kart);
+  background: var(--kolor-niebieski);
+}
+
+.naglowek-karty-wyniku .etykieta-nadtytulowa {
+  color: #ffbd5b;
+}
+
+.liczba-punktow {
+  margin: 0;
+  font-size: 4.6rem;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.liczba-punktow output {
+  display: inline;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.liczba-punktow small {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.opis-statusu-wyniku {
+  min-height: 4.2rem;
+  margin: 1rem 0 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 1.3rem;
+}
+
+.opis-statusu-wyniku.blad-danych {
+  color: #ffb4b4;
+  font-weight: 700;
+}
+
+.zestawienie-punktow {
+  margin: 0;
+  padding: 0.8rem 2.4rem 0;
+}
+
+.zestawienie-punktow > div {
+  min-height: 4.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--kolor-obramowania);
+  color: #545a64;
+  font-size: 1.3rem;
+}
+
+.zestawienie-punktow dd {
+  margin: 0;
+  color: var(--kolor-granatowy);
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pasek-postepu {
+  width: calc(100% - 4.8rem);
+  height: 0.7rem;
+  display: block;
+  margin: 1.8rem 2.4rem 0;
+  appearance: none;
+  border: 0;
+  border-radius: 1rem;
+  background: #e9ebef;
+}
+
+.pasek-postepu::-webkit-progress-bar {
+  border-radius: 1rem;
+  background: #e9ebef;
+}
+
+.pasek-postepu::-webkit-progress-value {
+  border-radius: 1rem;
+  background: var(--kolor-zolty);
+  transition: width 240ms ease;
+}
+
+.pasek-postepu::-moz-progress-bar {
+  border-radius: 1rem;
+  background: var(--kolor-zolty);
+  transition: width 240ms ease;
+}
+
+.notatka-o-wyniku {
+  margin: 1.6rem 2.4rem 0;
+  color: var(--kolor-tekstu-pomocniczego);
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+
+.link-do-szkoly {
+  min-height: 4.8rem;
+  margin-top: 1.8rem;
+  padding: 0 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--kolor-obramowania);
+  color: var(--kolor-niebieski);
+  font-size: 1.35rem;
+  font-weight: 700;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.link-do-szkoly:hover {
+  color: var(--kolor-granatowy);
+  background: #f6f7fa;
+}
+
+.link-do-szkoly span {
+  color: var(--kolor-zolty);
+  font-size: 2rem;
+}
+
+.zasady-punktacji {
+  margin-top: 2.4rem;
+  border: 1px solid var(--kolor-obramowania);
+  border-radius: 0.5rem;
+  background: var(--kolor-tla-kart);
+}
+
+.zasady-punktacji summary {
+  padding: 1.8rem 2.4rem;
+  color: var(--kolor-niebieski);
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.tresc-zasad {
+  padding: 0 2.4rem 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.tresc-zasad h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+}
+
+.tresc-zasad p,
+.zastrzezenie-zasad {
+  margin: 0;
+  color: var(--kolor-tekstu-pomocniczego);
+  font-size: 1.25rem;
+}
+
+.zastrzezenie-zasad {
+  margin: 0 2.4rem 2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--kolor-obramowania);
+}
+
+.stopka-witryny {
+  min-height: 7rem;
+  padding: 2rem max(2.4rem, calc((100% - 120rem) / 2));
+  gap: 1.4rem;
+  color: rgba(255, 255, 255, 0.8);
+  background: var(--kolor-granatowy);
+  font-size: 1.3rem;
+}
+
+.stopka-witryny a:hover {
+  color: var(--kolor-zolty);
+}
+
+.stopka-witryny p {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .pasek-nawigacji {
+    min-height: 7.6rem;
+  }
+
+  .logo-szkoly img {
+    height: 5.2rem;
+  }
+
+  .logo-szkoly .logo-jubileuszowe {
+    height: 5.6rem;
+  }
+
+  .nawigacja-glowna {
+    gap: 0;
+  }
+
+  .nawigacja-glowna a {
+    padding: 0 0.9rem;
+    font-size: 1.25rem;
+  }
+
+  .siatka-pol-trzy-kolumny {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .uklad-kalkulatora {
+    grid-template-columns: minmax(0, 1fr) 30rem;
+    gap: 1.6rem;
+  }
+
+  .sekcja-formularza {
+    padding: 2rem;
+  }
+
+  .naglowek-karty-wyniku {
+    padding: 2rem;
+  }
+
+  .liczba-punktow {
+    font-size: 4rem;
+  }
+
+  .zestawienie-punktow {
+    padding-right: 2rem;
+    padding-left: 2rem;
+  }
+
+  .pasek-postepu {
+    width: calc(100% - 4rem);
+    margin-right: 2rem;
+    margin-left: 2rem;
+  }
+
+  .notatka-o-wyniku {
+    margin-right: 2rem;
+    margin-left: 2rem;
+  }
+
+  .link-do-szkoly {
+    padding-right: 2rem;
+    padding-left: 2rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .zawartosc-paska-gornego {
+    min-height: 3.8rem;
+    padding: 0 1.6rem;
+    font-size: 1.15rem;
+  }
+
+  .nazwa-szkoly {
+    min-height: 3.8rem;
+  }
+
+  .pasek-nawigacji {
+    min-height: 0;
+    padding: 1rem 1.6rem 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.8rem;
+  }
+
+  .logo-szkoly {
+    justify-content: center;
+  }
+
+  .logo-szkoly img {
+    height: 4.8rem;
+  }
+
+  .logo-szkoly .logo-jubileuszowe {
+    height: 5rem;
+  }
+
+  .nawigacja-glowna {
+    min-height: 4.2rem;
+    justify-content: center;
+  }
+
+  .nawigacja-glowna a {
+    padding: 0 1rem;
+    font-size: 1.2rem;
+  }
+
+  .zawartosc-baneru {
+    padding: 3.4rem 1.8rem 3.8rem;
+  }
+
+  .baner-strony h1 {
+    font-size: clamp(2.8rem, 8vw, 3.8rem);
+  }
+
+  .zawartosc-baneru > p:last-child {
+    font-size: 1.5rem;
+  }
+
+  .kontener-tresci {
+    padding: 2.8rem 1.6rem 4rem;
+  }
+
+  .wprowadzenie {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .wprowadzenie h2 {
+    font-size: 2.3rem;
+  }
+
+  .uklad-kalkulatora {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .karta-wyniku {
+    position: static;
+    grid-row: 1;
+  }
+
+  .opis-statusu-wyniku {
+    min-height: 0;
+  }
+
+  .sekcja-formularza {
+    padding: 1.8rem;
+  }
+
+  .naglowek-sekcji {
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+  }
+
+  .numer-sekcji {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+
+  .limit-sekcji {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .siatka-pol,
+  .siatka-pol-trzy-kolumny {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pole-szerokie {
+    grid-column: auto;
+  }
+
+  .pole-konkursow {
+    grid-template-columns: minmax(0, 1fr) 11rem;
+  }
+
+  .tresc-zasad {
+    padding: 0 1.8rem 1.6rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+
+  .zasady-punktacji summary {
+    padding: 1.6rem 1.8rem;
+  }
+
+  .zastrzezenie-zasad {
+    margin: 0 1.8rem 1.8rem;
+  }
+
+  .stopka-witryny {
+    padding: 1.8rem 1.6rem;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

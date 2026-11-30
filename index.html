@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#253773">
+    <meta name="description" content="Oblicz orientacyjną liczbę punktów rekrutacyjnych do ZSTE w Skawinie.">
+    <title>Kalkulator punktów rekrutacyjnych | ZSTE Skawina</title>
+    <link rel="preconnect" href="https://zste-skawina.edu.pl">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="naglowek-witryny">
+      <section class="pasek-gorny" aria-label="Dane kontaktowe szkoły">
+        <div class="zawartosc-paska-gornego">
+          <a class="nazwa-szkoly" href="https://zste-skawina.edu.pl/" aria-label="ZSTE Skawina — strona główna">
+            Zespół Szkół Techniczno-Ekonomicznych w Skawinie
+          </a>
+          <a class="kontakt-szkoly" href="mailto:zste@home.pl">zste@home.pl</a>
+        </div>
+      </section>
+      <div class="pasek-nawigacji">
+        <a class="logo-szkoly" href="https://zste-skawina.edu.pl/" aria-label="ZSTE Skawina — strona główna">
+          <img src="https://zste-skawina.edu.pl/wp-content/themes/zsteskawina/img/logo-stare.png" alt="Logo ZSTE Skawina">
+          <img class="logo-jubileuszowe" src="https://zste-skawina.edu.pl/wp-content/uploads/2025/03/100lecie-logo.png" alt="100-lecie ZSTE">
+        </a>
+        <nav class="nawigacja-glowna" aria-label="Nawigacja główna">
+          <a href="https://zste-skawina.edu.pl/">O szkole</a>
+          <a href="https://zste-skawina.edu.pl/#oferta">Oferta edukacyjna</a>
+          <a class="nawigacja-aktywna" href="#kalkulator-punktow">Rekrutacja 2026/2027</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="baner-strony" aria-labelledby="tytul-strony">
+        <div class="zawartosc-baneru">
+          <p class="etykieta-nadtytulowa">Rekrutacja 2026/2027</p>
+          <h1 id="tytul-strony">Kalkulator punktów rekrutacyjnych</h1>
+          <p>Sprawdź, ile punktów możesz uzyskać, wpisując wyniki egzaminu, oceny i osiągnięcia.</p>
+        </div>
+      </section>
+
+      <section class="kontener-tresci" id="kalkulator-punktow" aria-labelledby="naglowek-kalkulatora">
+        <header class="wprowadzenie">
+          <hgroup class="wprowadzenie-tekstu">
+            <h2 id="naglowek-kalkulatora">Oblicz swoje punkty</h2>
+            <p>Wynik aktualizuje się automatycznie podczas uzupełniania formularza.</p>
+          </hgroup>
+          <p class="limit-punktow">Maksymalnie <strong>200 pkt</strong></p>
+        </header>
+
+        <div class="uklad-kalkulatora">
+          <form id="formularz-punktow" novalidate>
+            <section class="sekcja-formularza" aria-labelledby="naglowek-egzaminu">
+              <header class="naglowek-sekcji">
+                <span class="numer-sekcji">01</span>
+                <hgroup>
+                  <h3 id="naglowek-egzaminu">Egzamin ósmoklasisty</h3>
+                  <p>Wpisz wynik procentowy z każdego przedmiotu.</p>
+                </hgroup>
+                <span class="limit-sekcji">do 100 pkt</span>
+              </header>
+              <div class="siatka-pol">
+                <label class="pole-formularza">
+                  <span>Język polski <small>× 0,35</small></span>
+                  <span class="pole-z-jednostka">
+                    <input name="wynik-polski" type="number" id="wynik-polski" min="0" max="100" step="0.1" placeholder="np. 80" inputmode="decimal" aria-label="Wynik egzaminu z języka polskiego w procentach" required>
+                    <span>%</span>
+                  </span>
+                </label>
+                <label class="pole-formularza">
+                  <span>Matematyka <small>× 0,35</small></span>
+                  <span class="pole-z-jednostka">
+                    <input name="wynik-matematyki" type="number" id="wynik-matematyki" min="0" max="100" step="0.1" placeholder="np. 70" inputmode="decimal" aria-label="Wynik egzaminu z matematyki w procentach" required>
+                    <span>%</span>
+                  </span>
+                </label>
+                <label class="pole-formularza pole-szerokie">
+                  <span>Język obcy nowożytny <small>× 0,30</small></span>
+                  <span class="pole-z-jednostka">
+                    <input name="wynik-jezyka-obcego" type="number" id="wynik-jezyka-obcego" min="0" max="100" step="0.1" placeholder="np. 90" inputmode="decimal" aria-label="Wynik egzaminu z języka obcego w procentach" required>
+                    <span>%</span>
+                  </span>
+                </label>
+              </div>
+              <p class="komunikat-egzaminu" id="komunikat-egzaminu" role="alert" hidden></p>
+              <p class="wskazowka-sekcji">Wynik każdego egzaminu: od 0 do 100%.</p>
+            </section>
+
+            <section class="sekcja-formularza" aria-labelledby="naglowek-ocen">
+              <header class="naglowek-sekcji">
+                <span class="numer-sekcji">02</span>
+                <hgroup>
+                  <h3 id="naglowek-ocen">Oceny na świadectwie</h3>
+                  <p>Wybierz zawód, aby zobaczyć punktowane przedmioty.</p>
+                </hgroup>
+                <span class="limit-sekcji">do 72 pkt</span>
+              </header>
+              <div class="siatka-pol">
+                <label class="pole-formularza pole-szerokie">
+                  <span>Zawód lub oddział</span>
+                  <select name="wybrany-zawod" required aria-label="Wybierz zawód lub oddział">
+                    <option value="">Wybierz zawód lub oddział</option>
+                    <optgroup label="Technikum">
+                      <option value="technik-elektryk">Technik elektryk</option>
+                      <option value="technik-elektronik">Technik elektronik</option>
+                      <option value="technik-mechatronik">Technik mechatronik</option>
+                      <option value="technik-informatyk">Technik informatyk</option>
+                      <option value="technik-cyberbezpieczenstwa">Technik cyberbezpieczeństwa</option>
+                      <option value="technik-ekonomista">Technik ekonomista</option>
+                      <option value="technik-hotelarstwa">Technik hotelarstwa</option>
+                      <option value="technik-logistyk">Technik logistyk</option>
+                    </optgroup>
+                    <optgroup label="Branżowa Szkoła I Stopnia">
+                      <option value="elektryk">Elektryk</option>
+                      <option value="kucharz">Kucharz</option>
+                      <option value="magazynier-logistyk">Magazynier-logistyk</option>
+                      <option value="sprzedawca">Sprzedawca</option>
+                      <option value="wielozawodowa">Oddział wielozawodowy</option>
+                    </optgroup>
+                  </select>
+                </label>
+                <label class="pole-formularza">
+                  <span>Język polski</span>
+                  <select name="ocena-polski" required aria-label="Ocena z języka polskiego">
+                    <option value="">Wybierz ocenę</option>
+                    <option value="18">6 — celujący</option>
+                    <option value="17">5 — bardzo dobry</option>
+                    <option value="14">4 — dobry</option>
+                    <option value="8">3 — dostateczny</option>
+                    <option value="2">2 — dopuszczający</option>
+                  </select>
+                </label>
+              </div>
+              <div class="siatka-pol siatka-pol-trzy-kolumny" id="pola-ocen-zawodowych" hidden>
+                <label class="pole-formularza">
+                  <span>Język angielski</span>
+                  <select name="ocena-angielskiego" required disabled aria-label="Ocena z języka angielskiego">
+                    <option value="">Wybierz ocenę</option>
+                    <option value="18">6 — celujący</option>
+                    <option value="17">5 — bardzo dobry</option>
+                    <option value="14">4 — dobry</option>
+                    <option value="8">3 — dostateczny</option>
+                    <option value="2">2 — dopuszczający</option>
+                  </select>
+                </label>
+                <label class="pole-formularza">
+                  <span>Matematyka</span>
+                  <select name="ocena-matematyki" required disabled aria-label="Ocena z matematyki">
+                    <option value="">Wybierz ocenę</option>
+                    <option value="18">6 — celujący</option>
+                    <option value="17">5 — bardzo dobry</option>
+                    <option value="14">4 — dobry</option>
+                    <option value="8">3 — dostateczny</option>
+                    <option value="2">2 — dopuszczający</option>
+                  </select>
+                </label>
+                <label class="pole-formularza">
+                  <span id="etykieta-przedmiotu-zawodowego">Przedmiot punktowany dla zawodu</span>
+                  <select name="ocena-przedmiotu-zawodowego" required disabled aria-label="Ocena z przedmiotu punktowanego dla wybranego zawodu">
+                    <option value="">Wybierz ocenę</option>
+                    <option value="18">6 — celujący</option>
+                    <option value="17">5 — bardzo dobry</option>
+                    <option value="14">4 — dobry</option>
+                    <option value="8">3 — dostateczny</option>
+                    <option value="2">2 — dopuszczający</option>
+                  </select>
+                </label>
+              </div>
+              <p class="wskazowka-sekcji">Punktowane przedmioty są zgodne z <a href="https://zste-skawina.edu.pl/wp-content/uploads/2026/05/2026-2027-regulamin-rekrutacji-technikum_branzowa-szkola.pdf" target="_blank" rel="noopener">regulaminem rekrutacji 2026/2027</a>.</p>
+            </section>
+
+            <section class="sekcja-formularza" aria-labelledby="naglowek-osiagniec">
+              <header class="naglowek-sekcji">
+                <span class="numer-sekcji">03</span>
+                <hgroup>
+                  <h3 id="naglowek-osiagniec">Osiągnięcia</h3>
+                  <p>Dodaj punkty za wyróżnienie, wolontariat i konkursy.</p>
+                </hgroup>
+                <span class="limit-sekcji">do 28 pkt</span>
+              </header>
+              <div class="lista-osiagniec">
+                <label class="wiersz-wyboru">
+                  <input name="swiadectwo-z-wyroznieniem" type="checkbox">
+                  <span class="pole-wyboru" aria-hidden="true"></span>
+                  <span class="opis-wiersza-wyboru">Świadectwo z wyróżnieniem <small>7 pkt</small></span>
+                </label>
+                <label class="wiersz-wyboru">
+                  <input name="wolontariat" type="checkbox">
+                  <span class="pole-wyboru" aria-hidden="true"></span>
+                  <span class="opis-wiersza-wyboru">Wolontariat <small>3 pkt</small></span>
+                </label>
+                <label class="pole-formularza pole-konkursow">
+                  <span>Konkursy, olimpiady lub zawody <small>do 18 pkt</small></span>
+                  <span class="pole-z-jednostka">
+                    <input name="punkty-konkursowe" type="number" id="punkty-konkursowe" min="0" max="18" step="1" value="0" inputmode="numeric" aria-label="Punkty za konkursy, olimpiady lub zawody">
+                    <span>pkt</span>
+                  </span>
+                </label>
+              </div>
+              <details class="pomoc-przy-osiagnieciach">
+                <summary>Jak zdobyć punkty za konkursy, olimpiady i zawody?</summary>
+                <div class="tresc-pomocy">
+                  <ul>
+                    <li>
+                      Liczą się wysokie, nagrodzone miejsca lub zwycięskie tytuły w zawodach
+                      wiedzy, artystycznych i sportowych, jeśli są wymienione na świadectwie
+                      ukończenia szkoły podstawowej.
+                    </li>
+                    <li>
+                      Konkurs musi być organizowany przez kuratora oświaty albo — jeśli
+                      organizuje go inny podmiot — odbywać się co najmniej na szczeblu
+                      powiatowym. Sam udział nie wystarczy.
+                    </li>
+                    <li>
+                      Liczba punktów zależy od rodzaju konkursu, jego szczebla oraz uzyskanego
+                      miejsca lub tytułu. Wpisz sumę wyliczoną zgodnie z
+                      <a href="https://zste-skawina.edu.pl/wp-content/uploads/2026/05/2026-2027-regulamin-rekrutacji-technikum_branzowa-szkola.pdf" target="_blank" rel="noopener">regulaminem rekrutacji 2026/2027</a>;
+                      za te osiągnięcia można uzyskać łącznie maksymalnie 18 pkt.
+                    </li>
+                  </ul>
+                  <p>
+                    Laureaci lub finaliści ogólnopolskiej olimpiady przedmiotowej oraz laureaci
+                    wojewódzkiego lub ponadwojewódzkiego konkursu przedmiotowego są przyjmowani
+                    w pierwszej kolejności — to odrębna zasada rekrutacji.
+                  </p>
+                </div>
+              </details>
+              <p class="wskazowka-sekcji">Łączna liczba punktów za osiągnięcia nie przekroczy 28 pkt.</p>
+            </section>
+            
+            <button class="przycisk-wyczysc" type="reset">Wyczyść formularz</button>
+          </form>
+
+          <aside class="karta-wyniku" aria-labelledby="naglowek-wyniku">
+            <header class="naglowek-karty-wyniku">
+              <p class="etykieta-nadtytulowa">Twój wynik</p>
+              <h2 id="naglowek-wyniku" class="liczba-punktow" aria-live="polite" aria-atomic="true">
+                <output id="suma-punktow">—</output><small> / 200 pkt</small>
+              </h2>
+              <p id="status-wyniku" class="opis-statusu-wyniku">Wybierz zawód lub oddział, aby zobaczyć punktowane przedmioty.</p>
+            </header>
+            <dl class="zestawienie-punktow">
+              <div><dt>Egzamin ósmoklasisty</dt><dd id="punkty-egzaminu">—</dd></div>
+              <div><dt>Oceny na świadectwie</dt><dd id="punkty-za-oceny">—</dd></div>
+              <div><dt>Osiągnięcia</dt><dd id="punkty-za-osiagniecia">—</dd></div>
+            </dl>
+            <progress class="pasek-postepu" id="pasek-postepu-wyniku" aria-label="Postęp do maksymalnej liczby punktów" max="200" value="0">0 / 200 pkt</progress>
+            <p class="notatka-o-wyniku">To wynik orientacyjny. Szczegółowe zasady i punktowane przedmioty sprawdź w aktualnym regulaminie rekrutacji.</p>
+            <a class="link-do-szkoly" href="https://zste-skawina.edu.pl/">Przejdź do strony szkoły <span aria-hidden="true">→</span></a>
+          </aside>
+        </div>
+
+        <details class="zasady-punktacji">
+          <summary>Jak naliczane są punkty?</summary>
+          <div class="tresc-zasad">
+            <section>
+              <h3>Egzamin — maks. 100 pkt</h3>
+              <p>Polski × 0,35 + matematyka × 0,35 + język obcy × 0,30.</p>
+            </section>
+            <section>
+              <h3>Oceny — maks. 72 pkt</h3>
+              <p>6 = 18 pkt, 5 = 17 pkt, 4 = 14 pkt, 3 = 8 pkt, 2 = 2 pkt. Liczą się cztery oceny.</p>
+            </section>
+            <section>
+              <h3>Osiągnięcia — maks. 28 pkt</h3>
+              <p>Wyróżnienie — 7 pkt, wolontariat — 3 pkt, konkursy, olimpiady lub zawody — do 18 pkt.</p>
+            </section>
+          </div>
+          <p class="zastrzezenie-zasad">Kalkulator opiera się na podanym wzorze i ma charakter pomocniczy. Ostateczne zasady ustala regulamin rekrutacji szkoły.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="stopka-witryny">
+      <p>Zespół Szkół Techniczno-Ekonomicznych w Skawinie</p>
+      <a href="https://zste-skawina.edu.pl/">zste-skawina.edu.pl</a>
+    </footer>
+  </body>
+</html>
