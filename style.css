@@ -596,6 +596,15 @@ summary:focus-visible {
   letter-spacing: inherit;
 }
 
+.liczba-punktow output.brak-wyniku {
+  position: relative;
+  top: 0.2em;
+  display: inline-block;
+  font-size: 0.6em;
+  line-height: 1;
+  vertical-align: middle;
+}
+
 .liczba-punktow small {
   color: rgba(255, 255, 255, 0.7);
   font-size: 1.6rem;

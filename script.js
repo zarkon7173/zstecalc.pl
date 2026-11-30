@@ -183,6 +183,7 @@ function aktualizujWynik() {
 
   if (!formularzUzupelniony) {
     sumaPunktow.textContent = "—";
+    sumaPunktow.classList.add("brak-wyniku");
     const nieprawidloweDane = [
       ...wagiEgzaminu.map(([nazwaPola]) =>
         formularzPunktow.elements.namedItem(nazwaPola),
@@ -208,6 +209,7 @@ function aktualizujWynik() {
 
   const sumaWszystkichPunktow = wynikEgzaminu + wynikZaOceny + wynikZaOsiagniecia;
   statusWyniku.classList.remove("blad-danych");
+  sumaPunktow.classList.remove("brak-wyniku");
   sumaPunktow.textContent = formatujPunkty(sumaWszystkichPunktow);
   statusWyniku.textContent = "To suma punktów z podanych wyników.";
   pasekPostepu.value = sumaWszystkichPunktow;
