@@ -107,25 +107,6 @@ function obliczPunktyEgzaminu() {
   return suma;
 }
 
-function aktualizujKomunikatEgzaminu() {
-  const wynikPonizejProgu = polaEgzaminu.some(
-    ({ pole }) =>
-      pole.value !== "" &&
-      !czyNieprawidlowaLiczba(pole, 0, 100) &&
-      pole.valueAsNumber < 30,
-  );
-
-  if (wynikPonizejProgu) {
-    komunikatEgzaminu.textContent =
-      "Wynik poniżej 30% z dowolnego przedmiotu nie jest dopuszczony dla procesu rekrutacyjnego.";
-    komunikatEgzaminu.hidden = false;
-    return;
-  }
-
-  komunikatEgzaminu.textContent = "";
-  komunikatEgzaminu.hidden = true;
-}
-
 function obliczPunktyZaOceny() {
   let suma = 0;
 
