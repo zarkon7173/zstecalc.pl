@@ -5,10 +5,6 @@ const punktyZaOceny = document.querySelector("#punkty-za-oceny");
 const punktyZaOsiagniecia = document.querySelector("#punkty-za-osiagniecia");
 const statusWyniku = document.querySelector("#status-wyniku");
 const pasekPostepu = document.querySelector("#pasek-postepu-wyniku");
-const wynikPolski = document.getElementById("wynik-polski");
-const wynikMatematyki = document.getElementById("wynik-matematyki");
-const wynikJezykaObcego = document.getElementById("wynik-jezyka-obcego");
-const komunikatEgzaminu = document.querySelector("#komunikat-egzaminu");
 const polaOcenZawodowych = document.querySelector("#pola-ocen-zawodowych");
 const przyciskMotywu = document.querySelector("#przelacz-motyw");
 const etykietaPrzedmiotuZawodowego = document.querySelector(
@@ -109,28 +105,6 @@ function obliczPunktyEgzaminu() {
   return suma;
 }
 
-function aktualizujKomunikatEgzaminu() {
-  const wynikPonizejProgu = [
-    wynikPolski,
-    wynikMatematyki,
-    wynikJezykaObcego,
-  ].some(
-    (pole) =>
-      pole.value !== "" &&
-      !czyNieprawidlowaLiczba(pole, 0, 100) &&
-      pole.valueAsNumber < 30,
-  );
-
-  if (wynikPonizejProgu) {
-    komunikatEgzaminu.textContent =
-      "Wynik poniżej 30% z dowolnego przedmiotu nie jest dopuszczony dla procesu rekrutacyjnego.";
-    komunikatEgzaminu.hidden = false;
-  } else {
-    komunikatEgzaminu.textContent = "";
-    komunikatEgzaminu.hidden = true;
-  }
-}
-
 function obliczPunktyZaOceny() {
   let suma = 0;
 
@@ -195,8 +169,6 @@ function obliczPunktyZaOsiagniecia() {
 }
 
 function aktualizujWynik() {
-  aktualizujKomunikatEgzaminu();
-
   const wynikEgzaminu = obliczPunktyEgzaminu();
   const wynikZaOceny = obliczPunktyZaOceny();
   const wynikZaOsiagniecia = obliczPunktyZaOsiagniecia();
